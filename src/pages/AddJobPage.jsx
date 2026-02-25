@@ -3,57 +3,57 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 const AddJobPage = ({ addJobSubmit }) => {
-  const [title, setTitle] = useState('');
-  const [type, setType] = useState('Full-Time');
-  const [location, setLocation] = useState('');
-  const [description, setDescription] = useState('');
-  const [salary, setSalary] = useState('Under $50K');
-  const [companyName, setCompanyName] = useState('');
-  const [companyDescription, setCompanyDescription] = useState('');
-  const [contactEmail, setContactEmail] = useState('');
-  const [contactPhone, setContactPhone] = useState('');
+const [title, setTitle] = useState('');
+const [type, setType] = useState('Full-Time');
+const [location, setLocation] = useState('');
+const [description, setDescription] = useState('');
+const [salary, setSalary] = useState('Under $50K');
+const [companyName, setCompanyName] = useState('');
+const [companyDescription, setCompanyDescription] = useState('');
+const [contactEmail, setContactEmail] = useState('');
+const [contactPhone, setContactPhone] = useState('');
 
-  const navigate = useNavigate();
+const navigate = useNavigate();
 
-  const submitForm = (e) => {
+const submitForm = (e) => {
     e.preventDefault();
 
     const newJob = {
-      title,
-      type,
-      location,
-      description,
-      salary,
-      company: {
+    title,
+    type,
+    location,
+    description,
+    salary,
+    company: {
         name: companyName,
         description: companyDescription,
         contactEmail,
         contactPhone,
-      },
+    },
     };
 
     addJobSubmit(newJob);
 
     toast.success('Job Added Successfully');
 
-    return navigate('/jobs');
-  };
+return navigate('/jobs');
+};
 
-  return (
+return (
     <section className='bg-indigo-50'>
-      <div className='container m-auto max-w-2xl py-24'>
+    <div className='container m-auto max-w-2xl py-24'>
         <div className='bg-white px-6 py-8 mb-4 shadow-md rounded-md border m-4 md:m-0'>
-          <form onSubmit={submitForm}>
+        <form onSubmit={submitForm}>
             <h2 className='text-3xl text-center font-semibold mb-6'>Add Job</h2>
 
             <div className='mb-4'>
-              <label
+            <label
                 htmlFor='type'
                 className='block text-gray-700 font-bold mb-2'
-              >
+            >
                 Job Type
-              </label>
-              <select
+            </label>
+            <select
                 id='type'
                 name='type'
                 className='border rounded w-full py-2 px-3'
